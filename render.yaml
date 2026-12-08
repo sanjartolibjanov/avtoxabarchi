@@ -1,0 +1,24 @@
+# Render Blueprint: Render → New → Blueprint → shu repozitoriyani tanlang → Apply.
+# Apply paytida faqat BOT_TOKEN so'raladi, qolgani avtomatik.
+services:
+  - type: worker
+    name: avtoxabarchi
+    runtime: python
+    plan: starter            # bepul tarif uxlab qoladi va disk bermaydi — bot to'xtab qoladi
+    region: frankfurt
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install -r Requirements.txt
+    startCommand: python xabarbot.py
+    numInstances: 1          # bitta token = bitta nusxa
+    disk:
+      name: data
+      mountPath: /data       # baza shu yerda: deployda o'chmaydi
+      sizeGB: 1
+    envVars:
+      - key: BOT_TOKEN
+        sync: false          # Apply paytida so'raladi: @BotFather tokeni
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: TZ
+        value: Asia/Tashkent

@@ -27,7 +27,8 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 
 BASE_DIR = Path(__file__).resolve().parent
-PROFILES_FILE = BASE_DIR / "user_profiles.json"
+# Render diski (/data) ulangan bo'lsa, profillar o'sha yerda saqlanadi — deployda o'chmaydi
+PROFILES_FILE = (Path("/data") if Path("/data").is_dir() else BASE_DIR) / "user_profiles.json"
 PROFILE_MEDIA_DIR = BASE_DIR / "profile_media"
 PROFILE_MEDIA_DIR.mkdir(exist_ok=True)
 TZ = ZoneInfo("Asia/Tashkent")
